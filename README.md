@@ -14,3 +14,11 @@ Here are some ideas to get you started:
 - 😄 Pronouns: ...
 - ⚡ Fun fact: ...
 -->
+
+## 🫧 Bubble Contribution
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/bubble-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/bubble-light.svg">
+  <img alt="Bubble Contribution Animation" src="./assets/bubble-dark.svg" width="100%">
+</picture>
