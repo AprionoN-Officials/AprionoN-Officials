@@ -1,4 +1,4 @@
-name: Bubble Contribution Animation
+name: Update 3D Profile Graphics
 on:
   workflow_dispatch:
   schedule:
@@ -6,7 +6,7 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: bubble-contribution
+  group: profile-graphics
   cancel-in-progress: false
 jobs:
   generate:
@@ -16,7 +16,7 @@ jobs:
       - uses: actions/checkout@v6
         with:
           ref: ${{ github.event.repository.default_branch }}
-      - name: Generate contribution graphics
+      - name: Generate 3D contribution and tracker graphics
         env:
           GITHUB_TOKEN: ${{ github.token }}
           CONTRIBUTION_TOKEN: ${{ secrets.CONTRIBUTION_TOKEN }}
@@ -25,7 +25,7 @@ jobs:
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add assets/bubble-dark.svg assets/bubble-light.svg
+          git add assets/contrib-dark.svg assets/contrib-light.svg assets/tracker-dark.svg assets/tracker-light.svg
           if git diff --cached --quiet; then exit 0; fi
-          git commit -m 'chore: refresh Bubble contribution graphics'
+          git commit -m 'chore: refresh 3D contribution and tracker graphics'
           git push
