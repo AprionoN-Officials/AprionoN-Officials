@@ -275,7 +275,13 @@ def render_contrib(data, login, theme):
     add(f'<svg xmlns="http://www.w3.org/2000/svg" width="900" height="255" viewBox="0 0 900 255" role="img" aria-labelledby="c-title c-desc">')
     add(f'<title id="c-title">3D Contribution Matrix | {esc(login)}</title>')
     add(f'<desc id="c-desc">{total} contributions rendered as an animated 3D glossy obsidian and electric cobalt cube matrix.</desc>')
-    add('<style>text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}.mono{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}</style>')
+    add('<style>text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}.mono{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}'
+        '@keyframes w0{0%,100%{transform:translateY(0)}50%{transform:translateY(-5.5px)}}'
+        '@keyframes w1{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}'
+        '@keyframes w2{0%,100%{transform:translateY(0)}50%{transform:translateY(-9.2px)}}'
+        '@keyframes w3{0%,100%{transform:translateY(0)}50%{transform:translateY(-10.4px)}}'
+        '@keyframes w4{0%,100%{transform:translateY(0)}50%{transform:translateY(-11.6px)}}'
+        '.c0{animation:w0 3.6s ease-in-out infinite}.c1{animation:w1 3.6s ease-in-out infinite}.c2{animation:w2 3.6s ease-in-out infinite}.c3{animation:w3 3.6s ease-in-out infinite}.c4{animation:w4 3.6s ease-in-out infinite}</style>')
 
     add('<defs>')
     add(f'<linearGradient id="bg-{theme}" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="{t["bg"]}"/><stop offset="100%" stop-color="{t["bg2"]}"/></linearGradient>')
@@ -322,6 +328,7 @@ def render_contrib(data, login, theme):
 
     # 3D Glossy Cube Matrix (back-to-front painter's order)
     base_heights = [14.0, 19.0, 24.0, 30.0, 36.0]
+    wave_dur = 3.6
     for w, week in enumerate(weeks):
         for day in week['contributionDays']:
             d = day['weekday']
@@ -331,21 +338,13 @@ def render_contrib(data, login, theme):
             cy = oy + w * vy_w + d * vy_d
 
             phase = -((w * 0.14 + d * 0.28) % wave_dur)
-            amp = 5.5 if lvl == 0 else (6.8 + lvl * 1.2)
             if lvl == 0:
                 h = 14.0 + math.sin(w * 0.45 + d * 0.9) * 2.0
             else:
                 h = base_heights[lvl] + min(5.0, (count / max_count) * 5.0)
 
             title_xml = f'<title>{esc(day["date"])}: {count} contributions</title>' if count > 0 else ''
-            add(f'<g>{title_xml}')
-            add(
-                f'<animateTransform attributeName="transform" type="translate" '
-                f'values="0 0;0 {-amp:.1f};0 0;0 {amp*0.55:.1f};0 0" '
-                f'keyTimes="0;0.25;0.5;0.75;1" calcMode="spline" '
-                f'keySplines="0.42 0 0.58 1;0.42 0 0.58 1;0.42 0 0.58 1;0.42 0 0.58 1" '
-                f'dur="{wave_dur:.1f}s" begin="{phase:.2f}s" repeatCount="indefinite"/>'
-            )
+            add(f'<g class="c{lvl}" style="animation-delay:{phase:.2f}s">{title_xml}')
             add(glossy_cube(cx, cy, h, vx_w, vy_w, vx_d, vy_d, lvl, theme))
             add('</g>')
 
@@ -375,7 +374,8 @@ def render_tracker(stats, login, theme):
     add(f'<svg xmlns="http://www.w3.org/2000/svg" width="900" height="142" viewBox="0 0 900 142" role="img" aria-labelledby="t-title t-desc">')
     add(f'<title id="t-title">GitHub Download &amp; Star Tracker | {esc(login)}</title>')
     add(f'<desc id="t-desc">{stats["downloads"]} total release downloads and {stats["stars"]} GitHub stars across {stats["public_repos"]} public repositories.</desc>')
-    add('<style>text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}.mono{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}</style>')
+    add('<style>text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}.mono{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}'
+        '@keyframes pulse{0%,100%{opacity:.45}50%{opacity:1}}.p{animation:pulse 2.4s ease-in-out infinite}.b{animation:pulse 3.2s ease-in-out infinite}</style>')
     add('<defs>')
     add(f'<linearGradient id="tbg-{theme}" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="{t["bg"]}"/><stop offset="100%" stop-color="{t["bg2"]}"/></linearGradient>')
     add(f'<linearGradient id="tbar-{theme}" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="{t["accent"]}"/><stop offset="70%" stop-color="{t["ice"]}"/><stop offset="100%" stop-color="{t["core"]}"/></linearGradient>')
@@ -393,7 +393,7 @@ def render_tracker(stats, login, theme):
 
     # KPI 1: Total Release Downloads
     add(f'<rect x="24" y="22" width="198" height="98" rx="10" fill="{t["card"]}" stroke="{t["border"]}" stroke-width="1"/>')
-    add(f'<circle cx="46" cy="44" r="4.5" fill="{t["ice"]}"><animate attributeName="opacity" values="0.4;1;0.4" dur="2.4s" repeatCount="indefinite"/></circle>')
+    add(f'<circle cx="46" cy="44" r="4.5" fill="{t["ice"]}" class="p"/>')
     add(f'<text x="58" y="48" font-size="11" font-weight="600" class="mono" fill="{t["muted"]}">TOTAL DOWNLOADS</text>')
     add(f'<text x="42" y="88" font-size="32" font-weight="800" class="mono" fill="{t["text"]}">{stats["downloads"]:,}</text>')
     add(f'<text x="42" y="108" font-size="11" class="mono" fill="{t["ice"]}">{stats["releases"]} GitHub Releases</text>')
@@ -428,7 +428,7 @@ def render_tracker(stats, login, theme):
         add(f'<text x="872" y="{ty}" text-anchor="end" font-size="11.5" class="mono" fill="{meta_color}">{meta}</text>')
         add(f'<rect x="462" y="{by}" width="410" height="8" rx="4" fill="{t["bar_track"]}"/>')
         if idx == 0:
-            add(f'<rect x="462" y="{by}" width="{bar_w}" height="8" rx="4" fill="url(#tbar-{theme})"><animate attributeName="opacity" values="0.82;1;0.82" dur="3.2s" repeatCount="indefinite"/></rect>')
+            add(f'<rect x="462" y="{by}" width="{bar_w}" height="8" rx="4" fill="url(#tbar-{theme})" class="b"/>')
         else:
             add(f'<rect x="462" y="{by}" width="{bar_w}" height="8" rx="4" fill="{t["accent"]}"/>')
 
