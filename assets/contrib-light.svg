@@ -43,9 +43,6 @@
 <text x="703.6" y="141.3" font-size="11" class="mono" fill="#4E6288">OCT</text>
 <text x="758.8" y="147.9" font-size="11" class="mono" fill="#4E6288">NOV</text>
 <text x="827.8" y="156.1" font-size="11" class="mono" fill="#4E6288">DEC</text>
-<g class="c0" style="animation-delay:-0.00s">
-<polygon points="116.9,84.2 129.1,85.6 129.1,99.6 116.9,98.2" fill="url(#cl-light-0)"/><polygon points="129.1,85.6 139.1,79.8 139.1,93.8 129.1,99.6" fill="url(#cr-light-0)"/><polygon points="126.9,78.4 139.1,79.8 129.1,85.6 116.9,84.2" fill="url(#ct-light-0)" stroke="#FFFFFF" stroke-opacity="0.38" stroke-width="0.6"/><path d="M116.9,84.2 L129.1,85.6 L139.1,79.8" fill="none" stroke="#FFFFFF" stroke-opacity="0.85" stroke-width="0.9" stroke-linejoin="round"/><path d="M129.1,85.6 L129.1,99.6" fill="none" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="0.7"/>
-</g>
 <g class="c0" style="animation-delay:-0.28s">
 <polygon points="105.5,89.2 117.7,90.7 117.7,106.2 105.5,104.8" fill="url(#cl-light-0)"/><polygon points="117.7,90.7 127.7,84.9 127.7,100.4 117.7,106.2" fill="url(#cr-light-0)"/><polygon points="115.5,83.4 127.7,84.9 117.7,90.7 105.5,89.2" fill="url(#ct-light-0)" stroke="#FFFFFF" stroke-opacity="0.38" stroke-width="0.6"/><path d="M105.5,89.2 L117.7,90.7 L127.7,84.9" fill="none" stroke="#FFFFFF" stroke-opacity="0.85" stroke-width="0.9" stroke-linejoin="round"/><path d="M117.7,90.7 L117.7,106.2" fill="none" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="0.7"/>
 </g>
@@ -1137,6 +1134,9 @@
 </g>
 <g class="c1" style="animation-delay:-0.08s"><title>2026-12-13: 2 contributions</title>
 <polygon points="834.5,164.7 846.7,166.2 846.7,185.4 834.5,184.0" fill="url(#cl-light-1)"/><polygon points="846.7,166.2 856.7,160.4 856.7,179.6 846.7,185.4" fill="url(#cr-light-1)"/><polygon points="844.5,158.9 856.7,160.4 846.7,166.2 834.5,164.7" fill="url(#ct-light-1)" stroke="#E8F2FF" stroke-opacity="0.41" stroke-width="0.6"/><path d="M834.5,164.7 L846.7,166.2 L856.7,160.4" fill="none" stroke="#E8F2FF" stroke-opacity="0.90" stroke-width="0.9" stroke-linejoin="round"/><path d="M846.7,166.2 L846.7,185.4" fill="none" stroke="#E8F2FF" stroke-opacity="0.59" stroke-width="0.7"/>
+</g>
+<g class="c0" style="animation-delay:-0.36s">
+<polygon points="823.1,178.1 835.3,179.5 835.3,192.0 823.1,190.6" fill="url(#cl-light-0)"/><polygon points="835.3,179.5 845.3,173.7 845.3,186.2 835.3,192.0" fill="url(#cr-light-0)"/><polygon points="833.1,172.2 845.3,173.7 835.3,179.5 823.1,178.1" fill="url(#ct-light-0)" stroke="#FFFFFF" stroke-opacity="0.38" stroke-width="0.6"/><path d="M823.1,178.1 L835.3,179.5 L845.3,173.7" fill="none" stroke="#FFFFFF" stroke-opacity="0.85" stroke-width="0.9" stroke-linejoin="round"/><path d="M835.3,179.5 L835.3,192.0" fill="none" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="0.7"/>
 </g>
 <text x="24" y="236" font-size="12" font-weight="600" class="mono" fill="#0B142B">172 <tspan font-weight="400" fill="#4E6288">contributions</tspan></text>
 <text x="716" y="236" font-size="10.5" class="mono" fill="#4E6288">Less</text>
